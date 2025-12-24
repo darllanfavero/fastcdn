@@ -2,6 +2,7 @@ import proxy from './logic/proxy.js';
 import handleCorsRequest from './logic/cors.js';
 import { thumbnailHandler } from './logic/thumbnails.js';
 import { handleRequest } from './utils/helpers.js';
+import { bitmovinProxyHandler, panelHandler, relayHandler } from './logic/bitmovin.js';
 
 const handlePath = {
 	'/proxy': proxy,
@@ -17,6 +18,17 @@ export default {
 		path = path.endsWith('/') && path.length > 1 ? path.slice(0, -1) : path;
 
 		try {
+			// Bitmovin reverse-proxy + panel
+			if (path === '/panel') {
+				return panelHandler(request);
+			}
+			if (path === '/relay') {
+				return relayHandler(request);
+			}
+			if (path === '/bm' || path.startsWith('/bm/')) {
+				return bitmovinProxyHandler(request);
+			}
+
 			if (handlePath[path]) {
 				if (path === '/proxy') {
 					return handlePath[path](request, env, context);
@@ -37,6 +49,9 @@ export default {
 							'/cors': 'For CORS',
 							'/image': 'For Manga Images',
 							'/thumbnail': 'For Thumbnails',
+							'/panel': 'Bitmovin Interceptor Panel',
+							'/bm/...': 'Reverse proxy for development.3ss.tv (with interceptor injection)',
+							'/relay': 'Generic proxy for arbitrary URLs',
 						},
 					}),
 					{
