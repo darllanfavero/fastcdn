@@ -28,6 +28,9 @@ This application serves as a proxy for HLS streams, Images and enabling secure a
 - `/cors` - for Images/Web pages
 - `/image` - for Images/Web pages
 - `/thumbnail` - for thumbnail images
+- `/panel` - Painel do interceptador (Bitmovin / APIs / Manifest)
+- `/bm/...` - Reverse proxy da `development.3ss.tv` (injeta interceptor de `fetch`/`XHR`)
+- `/relay` - Proxy genérico para qualquer URL (útil p/ manifest `.mpd` em outro domínio)
 
 Use the following format to access the proxy:
 
@@ -73,6 +76,30 @@ Just add `ref` to the url
 ```URL
 &ref=example.com
 ```
+
+---
+
+## Bitmovin Interceptor (painel + proxy)
+
+### Como usar (local)
+
+- Rode `npm install`
+- Rode `npm run dev` (ou `wrangler dev`)
+- Abra o painel em `http://localhost:8787/panel`
+- Clique em **"Abrir app (proxy + intercept)"**
+
+### O que ele faz
+
+- A rota `/bm/...` carrega a página da `development.3ss.tv` via reverse proxy para manter **same-origin** (evita CORS quebrar a app).
+- O HTML é modificado para:
+  - reescrever assets `/` → `/bm/...`
+  - injetar um interceptor que permite:
+    - **override de manifest `.mpd`**
+    - troca de **parâmetros da API de playback** (ex: id do canal via querystring)
+    - preenchimento automático de **login** (best-effort em JSON)
+    - **rewrites genéricos** (de/para) por substring
+
+> Nota: usuário/senha ficam no `localStorage` do navegador (não é armazenado no Worker).
 
 ## Hianime Streams Loading Issue
 
