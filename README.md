@@ -88,6 +88,17 @@ Just add `ref` to the url
 - Abra o painel em `http://localhost:8787/panel`
 - Clique em **"Abrir app (proxy + intercept)"**
 
+### Como usar em VPS (Ubuntu 20.04 / glibc antiga)
+
+No Ubuntu 20.04, o `wrangler dev` pode falhar por causa do binário `workerd` exigir glibc mais nova.
+Para evitar isso, rode o modo **Node server** (sem workerd):
+
+- Rode `npm install`
+- Rode `npm run server`
+- Abra:
+  - `http://SEU_IP:8787/panel` (direto)
+  - ou via Nginx (porta 80/443), se você tiver configurado reverse proxy
+
 ### O que ele faz
 
 - A rota `/bm/...` carrega a página da `development.3ss.tv` via reverse proxy para manter **same-origin** (evita CORS quebrar a app).

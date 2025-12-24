@@ -2,10 +2,12 @@
 	"name": "fastcdn",
 	"version": "0.0.0",
 	"private": true,
+	"type": "module",
 	"scripts": {
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
 		"start": "wrangler dev",
+		"server": "node server.js",
 		"test": "vitest run"
 	},
 	"devDependencies": {
